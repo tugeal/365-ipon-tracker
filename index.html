@@ -9,46 +9,24 @@
 </head>
 <body>
   <main>
-    <p id="message" role="status" class="loading">Loading…</p>
+    <p id="message" role="status">Loading…</p>
     <form id="login" hidden>
-      <div class="login-brand" aria-hidden="true">2027</div>
-      <div class="login-copy">
-        <span class="eyebrow">Shared savings</span>
-        <h1>Our 2027 ipon</h1>
-        <p>Small daily deposits. One shared goal.</p>
-      </div>
-      <div class="fields">
-        <label>Email <input name="email" type="email" autocomplete="username" required></label>
-        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-      </div>
-      <button class="primary">Sign in</button>
+      <h1>Our 2027 ipon</h1>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Sign in</button>
     </form>
     <section id="app" hidden>
       <header>
-        <div class="summary-heading">
-          <div>
-            <span class="eyebrow">2027 savings challenge</span>
-            <h1>Our ipon</h1>
-          </div>
-          <span class="goal-pill">Goal ₱133,590</span>
-        </div>
-        <div class="total-row">
-          <strong id="total"></strong>
-          <span>saved together</span>
-        </div>
-        <progress id="progress" max="133590" value="0" aria-label="Combined savings progress"></progress>
+        <h1>Our 2027 ipon</h1>
+        <strong id="total"></strong>
+        <span>saved together, out of ₱133,590</span>
+        <progress id="progress" max="133590" value="0"></progress>
       </header>
-      <section class="tracker" aria-label="Savings tracker">
-        <nav id="people" aria-label="Choose a member"></nav>
-        <div class="tracker-heading">
-          <p id="status"></p>
-          <span class="legend"><i></i> Paid</span>
-        </div>
-        <div id="coins"></div>
-      </section>
-      <footer>
-        <button id="logout" class="secondary" type="button">Sign out</button>
-      </footer>
+      <nav id="people"></nav>
+      <p id="status"></p>
+      <div id="coins"></div>
+      <button id="logout" type="button">Sign out</button>
     </section>
   </main>
   <script type="module" src="js/main.js"></script>
