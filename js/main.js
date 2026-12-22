@@ -1,11 +1,13 @@
 // Connects the database (api.js) to the screen (ui.js).
 import * as api from "./api.js";
 import { render } from "./ui.js";
+import { peso } from "./savings.js";
+import { haptic, toast } from "./feedback.js";
 
 const $ = (id) => document.getElementById(id);
-const state = { members: [], paid: {}, selected: null, userId: null, busy: false };
+const state = { members: [], paid: {}, selected: null, userId: null, pending: null, popped: null };
 const handlers = {
-  onSelect: (id) => { state.selected = id; draw(); },
+  onSelect: (id) => { haptic("tap"); state.selected = id; draw(); },
   onToggle: toggle,
 };
 const draw = () => render(state, handlers);
@@ -28,20 +30,26 @@ async function load() {
 }
 
 async function toggle(day) {
-  if (state.busy) return;
-  state.busy = true;
+  if (state.pending !== null) return;
+  const mine = state.paid[state.userId];
+  const had = mine.has(day);
+  haptic("tap");
+  state.pending = day;
   draw();
-  let failed = false;
   try {
-    const has = state.paid[state.userId].has(day);
-    await (has ? api.removePayment : api.addPayment)(state.userId, day);
+    await (had ? api.removePayment : api.addPayment)(state.userId, day);
+    had ? mine.delete(day) : mine.add(day);
+    state.popped = day;
+    haptic("success");
+    toast(had ? `Removed ${peso(day)}` : `Saved ${peso(day)}. Nice one!`, { undo: () => toggle(day) });
   } catch {
-    failed = true;
+    haptic("error");
+    toast("Not saved. Check your connection and try again.", { error: true });
   }
-  state.busy = false;
-  await load().catch(() => (failed = true));
+  state.pending = null;
   draw();
-  if (failed) $("message").textContent = "Not saved. Check your connection and try again.";
+  state.popped = null;
+  load().catch(() => {});
 }
 
 async function start() {
@@ -56,10 +64,18 @@ const fail = () => show("login", "Could not load. Check your connection or accou
 $("login").addEventListener("submit", async (event) => {
   event.preventDefault();
   const { email, password } = Object.fromEntries(new FormData(event.target));
+  const submit = event.target.querySelector("button");
+  submit.disabled = true;
+  submit.textContent = "Signing in…";
   try {
     await api.signIn(email, password);
   } catch {
+    haptic("error");
     return show("login", "Wrong email or password, or no connection.");
+  }
+  finally {
+    submit.disabled = false;
+    submit.textContent = "Sign in";
   }
   event.target.reset();
   await start().catch(fail);

@@ -13,14 +13,18 @@ function button(text, pressed, onClick) {
 }
 
 export function render(state, { onSelect, onToggle }) {
-  const { members, paid, selected, userId, busy } = state;
+  const { members, paid, selected, userId, pending, popped } = state;
   const combined = members.reduce((sum, m) => sum + total(paid[m.user_id]), 0);
   $("total").textContent = peso(combined);
   $("progress").value = combined;
 
   $("people").replaceChildren(...members.map((m) => {
-    const el = button(`${m.display_name} ${peso(total(paid[m.user_id]))}`,
-      m.user_id === selected, () => onSelect(m.user_id));
+    const el = button("", m.user_id === selected, () => onSelect(m.user_id));
+    const name = document.createElement("span");
+    const amount = document.createElement("strong");
+    name.textContent = `${m.display_name}, ${paid[m.user_id].size} coins`;
+    amount.textContent = peso(total(paid[m.user_id]));
+    el.append(name, amount);
     el.style.setProperty("--person", m.color);
     return el;
   }));
@@ -36,7 +40,9 @@ export function render(state, { onSelect, onToggle }) {
     const day = i + 1;
     const el = button(day, paid[selected].has(day), () => onToggle(day));
     el.className = "coin";
-    el.disabled = !mine || busy;
+    el.disabled = !mine || pending !== null;
+    if (mine && pending === day) el.classList.add("saving");
+    if (mine && popped === day) el.classList.add("pop");
     return el;
   }));
 }
