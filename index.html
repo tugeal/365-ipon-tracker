@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12372A">
+  <title>Our 2027 ipon</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <p id="message" role="status">Loading…</p>
+    <form id="login" hidden>
+      <h1>Our 2027 ipon</h1>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Sign in</button>
+    </form>
+    <section id="app" hidden>
+      <header>
+        <h1>Our 2027 ipon</h1>
+        <strong id="total"></strong>
+        <span>saved together, out of ₱133,590</span>
+        <progress id="progress" max="133590" value="0"></progress>
+      </header>
+      <nav id="people"></nav>
+      <p id="status"></p>
+      <div id="coins"></div>
+      <button id="logout" type="button">Sign out</button>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
