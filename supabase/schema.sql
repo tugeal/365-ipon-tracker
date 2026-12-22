@@ -39,5 +39,5 @@ create policy "remove my own" on public.payments for delete to authenticated
 
 -- After creating both users (Authentication > Users), paste their IDs and run:
 -- insert into public.members values
---   ('ALDRIAN-ID', '11111111-1111-1111-1111-111111111111', 'Aldrian', '#1D6B57'),
---   ('CRISSY-ID',  '11111111-1111-1111-1111-111111111111', 'Crissy',  '#A8325A');
+--   ('afacffd7-0efd-4675-ab40-ab4b276e918e', '11111111-1111-1111-1111-111111111111', 'Aldrian', '#1D6B57'),
+--   ('3504f8ee-b7c5-45c0-a8ea-62a690fc64ed',  '11111111-1111-1111-1111-111111111111', 'Crissy',  '#A8325A');
