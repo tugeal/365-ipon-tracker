@@ -110,7 +110,7 @@ const actions = {
   },
   signout: async () => { await api.signOut(); restart("Signed out"); },
   delete: async () => {
-    if (!(await ask("Delete your account?", "Your coins are removed too. This cannot be undone.", "Delete forever"))) return;
+    if (!(await ask("Delete your account?", "Your coins are removed too. This cannot be undone.", "Delete"))) return;
     await api.rpc("delete_account");
     await api.signOut().catch(() => {});
     restart("Account deleted");
