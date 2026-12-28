@@ -16,7 +16,11 @@ export function render(state, { onSelect, onToggle }) {
   const { members, paid, selected, userId, pending, popped } = state;
   const combined = members.reduce((sum, m) => sum + total(paid[m.user_id]), 0);
   $("total").textContent = peso(combined);
+  $("progress").max = members.length * 66795;
   $("progress").value = combined;
+  $("goal").textContent = `saved, out of ${peso(members.length * 66795)}`;
+  $("code").textContent = state.tracker.code;
+  $("newcode").hidden = state.tracker.owner !== userId;
 
   $("people").replaceChildren(...members.map((m) => {
     const el = button("", m.user_id === selected, () => onSelect(m.user_id));
