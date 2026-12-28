@@ -2,7 +2,7 @@
 import * as api from "./api.js";
 import { render } from "./ui.js";
 import { peso } from "./savings.js";
-import { haptic, toast } from "./feedback.js";
+import { haptic, toast, ask } from "./feedback.js";
 
 const $ = (id) => document.getElementById(id);
 const state = { members: [], paid: {}, selected: null, userId: null, pending: null, popped: null, tracker: null };
@@ -61,46 +61,71 @@ async function start() {
 
 const fail = () => show("login", "Could not load. Check your connection or account.");
 
-async function run(task, failText = "That didn't work. Try again.") {
+// Every action shows a spinner, blocks double taps and reports the result.
+async function run(button, task) {
+  if (button.disabled) return;
+  haptic("tap");
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
   try {
     await task();
-    haptic("success");
   } catch (error) {
     haptic("error");
     // P0001 = a message written in our own database functions.
-    toast(error.code === "P0001" ? error.message : failText, { error: true });
+    toast(error.code === "P0001" ? error.message : "That didn't work. Try again.", { error: true });
   }
+  button.disabled = false;
+  button.removeAttribute("aria-busy");
 }
 
-$("google").addEventListener("click", () => run(api.signIn));
+const done = (text) => { haptic("success"); toast(text); };
+// Keeps a message across a page reload.
+const restart = (text) => { sessionStorage.setItem("flash", text); location.reload(); };
+
+$("google").addEventListener("click", (e) => run(e.currentTarget, api.signIn));
 
 $("setup").addEventListener("submit", (event) => {
   event.preventDefault();
-  const { name, code } = Object.fromEntries(new FormData(event.target));
-  run(async () => {
-    await api.rpc("enter_tracker", { p_name: name, p_code: code.trim() || null });
+  const { mode, name, code } = Object.fromEntries(new FormData(event.target));
+  run(event.submitter ?? event.target.querySelector(".primary"), async () => {
+    if (mode === "join" && !code.trim()) return toast("Enter your invite code.", { error: true });
+    await api.rpc("enter_tracker", { p_name: name, p_code: mode === "join" ? code.trim() : null });
     await load();
+    done(mode === "join" ? "You're in!" : "Tracker created. Tap your first coin!");
   });
 });
 
 const actions = {
-  copy: async () => { await navigator.clipboard.writeText(state.tracker.code); toast("Code copied"); },
-  newcode: async () => { await api.rpc("new_code"); await load(); toast("Old code no longer works"); },
-  leave: async () => {
-    if (!confirm("Leave this tracker? Your coins stay with you.")) return;
-    await api.rpc("leave_tracker");
-    location.reload();
+  copy: async () => { await navigator.clipboard.writeText(state.tracker.code); done("Code copied"); },
+  newcode: async () => {
+    if (!(await ask("Make a new code?", "The old code will stop working.", "Make new code"))) return;
+    await api.rpc("new_code");
+    await load();
+    done("New code ready");
   },
-  signout: async () => { await api.signOut(); location.reload(); },
+  leave: async () => {
+    if (!(await ask("Leave this tracker?", "Your coins stay with you.", "Leave"))) return;
+    await api.rpc("leave_tracker");
+    restart("You left the tracker");
+  },
+  signout: async () => { await api.signOut(); restart("Signed out"); },
   delete: async () => {
-    if (!confirm("Delete your account and all your coins? This cannot be undone.")) return;
+    if (!(await ask("Delete your account?", "Your coins are removed too. This cannot be undone.", "Delete forever"))) return;
     await api.rpc("delete_account");
     await api.signOut().catch(() => {});
-    location.reload();
+    restart("Account deleted");
   },
 };
 document.querySelectorAll("[data-action]").forEach((el) =>
-  el.addEventListener("click", () => run(actions[el.dataset.action])));
+  el.addEventListener("click", () => run(el, actions[el.dataset.action])));
+
+addEventListener("offline", () => toast("You're offline. Changes won't save.", { error: true }));
+addEventListener("online", () => toast("Back online"));
+// Returning with the Back button restores a stuck spinner, so reload.
+addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
+const flash = sessionStorage.getItem("flash");
+if (flash) { sessionStorage.removeItem("flash"); toast(flash); }
 
 // Refresh when you come back to the app, so you see your partner's latest coins.
 document.addEventListener("visibilitychange", () => {

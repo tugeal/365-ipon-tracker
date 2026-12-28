@@ -12,19 +12,24 @@
   <main>
     <p id="message" role="status">Loading…</p>
     <section id="login" class="card" hidden>
-      <h1>365 ipon tracker</h1>
-      <p>Save a little each day for 365 days: ₱1 on day 1, up to ₱365. Tick off each amount, alone or with up to 10 people.</p>
-      <button id="google" type="button">Continue with Google</button>
-      <small>We store your name, email and ticked coins. People in your tracker see your name and coins. No money is collected. You can delete your account anytime.</small>
+      <img class="logo" src="logo-120.png" alt="">
+      <h1>Small coins. Big ipon.</h1>
+      <p>Save ₱1 on day 1, up to ₱365 on day 365. Tick off each amount, alone or with up to 10 people.</p>
+      <button id="google" class="primary" type="button">Continue with Google</button>
+      <small>We store your name, email and ticked days. No money is collected.</small>
       <small><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></small>
     </section>
     <form id="setup" class="card" hidden>
-      <h1>Set up your tracker</h1>
-      <label>Your name <input name="name" maxlength="30" required></label>
-      <label>Invite code (leave blank to start your own) <input name="code" maxlength="12" autocomplete="off"></label>
-      <button>Continue</button>
+      <h1>Set up your ipon</h1>
+      <div class="tabs">
+        <label><input type="radio" name="mode" value="start" checked>Start new</label>
+        <label><input type="radio" name="mode" value="join">Join with code</label>
+      </div>
+      <label>Your name <input name="name" maxlength="30" autocomplete="nickname" required></label>
+      <label class="join">Invite code <input name="code" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
+      <button class="primary">Continue</button>
       <button type="button" data-action="signout">Sign out</button>
-      <button type="button" data-action="delete">Delete account</button>
+      <button type="button" class="danger" data-action="delete">Delete account</button>
     </form>
     <section id="app" hidden>
       <header>
@@ -36,16 +41,25 @@
       <nav id="people"></nav>
       <p id="status"></p>
       <div id="coins"></div>
-      <div class="card">
+      <div class="card settings">
+        <h2>Your tracker</h2>
         <span>Invite code: <strong id="code"></strong></span>
         <button type="button" data-action="copy">Copy code</button>
         <button type="button" data-action="newcode" id="newcode">New code</button>
         <button type="button" data-action="leave">Leave tracker</button>
         <button type="button" data-action="signout">Sign out</button>
-        <button type="button" data-action="delete">Delete account</button>
+        <button type="button" class="danger" data-action="delete">Delete account</button>
       </div>
     </section>
   </main>
+  <dialog id="ask">
+    <form method="dialog">
+      <h2 id="ask-title"></h2>
+      <p id="ask-text"></p>
+      <button value="yes" id="ask-yes" class="primary"></button>
+      <button value="no">Cancel</button>
+    </form>
+  </dialog>
   <div id="toast" role="status" hidden>
     <span id="toast-text"></span>
     <button id="toast-undo" type="button">Undo</button>
