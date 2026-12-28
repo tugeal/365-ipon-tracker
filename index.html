@@ -32,6 +32,7 @@
       <button type="button" class="danger" data-action="delete">Delete account</button>
     </form>
     <section id="app" hidden>
+      <div class="top">
       <header class="app-topbar">
         <h1>Our 2027 ipon</h1>
         <button type="button" class="burger" popovertarget="menu" aria-label="Open menu">☰</button>
@@ -43,18 +44,17 @@
           <span id="goal"></span>
           <progress id="progress" max="133590" value="0" aria-label="Savings progress"></progress>
         </section>
-        <section class="people-panel" aria-labelledby="people-title">
-          <h2 id="people-title">People</h2>
+        <section class="people-panel">
           <nav id="people" aria-label="Tracker members"></nav>
         </section>
-        <section class="coins-panel">
+        </div>
+      </div>
+      <section class="coins-panel">
           <div class="coins-heading">
-            <h2>365-day tracker</h2>
             <p id="status"></p>
           </div>
           <div id="coins" aria-label="Savings coins"></div>
         </section>
-      </div>
     </section>
   </main>
   <aside id="menu" popover aria-label="Menu">
