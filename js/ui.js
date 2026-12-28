@@ -59,9 +59,12 @@ export function render(state, { onSelect, onToggle }) {
 
   const person = members.find((m) => m.user_id === selected);
   const gap = total(paid[selected]) - expectedByToday();
-  const pace = gap > 0 ? `${peso(gap)} ahead` : gap < 0 ? `${peso(-gap)} behind` : "On track";
   const mine = selected === userId;
-  $("status").textContent = `${pace}. ${mine ? "Tap a coin to pay it." : "View only."}`;
+  $("pace").textContent = gap > 0 ? `${peso(gap)} ahead of schedule`
+    : gap < 0 ? `${peso(-gap)} behind schedule` : "On schedule";
+  $("hint").textContent = mine
+    ? "Saved an amount? Tap its coin to mark it. Any order is fine, and tapping again undoes it."
+    : `You're viewing ${person.display_name}'s coins. Tap your own name card to mark yours.`;
 
   $("coins").style.setProperty("--person", person.color);
   coinButtons(onToggle).forEach((el, i) => {
