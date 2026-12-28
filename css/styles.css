@@ -136,8 +136,15 @@ button:disabled { cursor: default; opacity: .72; }
 .tabs label:has(:focus-visible) { outline: 3px solid rgba(242,200,75,.75); }
 #setup:has([value=start]:checked) .join { display: none; }
 
-#app { animation: rise .3s ease-out; }
-.top { position: sticky; top: 0; z-index: 5; margin: 0 -4px; padding: max(8px, env(safe-area-inset-top)) 4px 8px; background: var(--bg); }
+#app {
+  height: calc(100dvh - max(18px, env(safe-area-inset-top)) - 52px - env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  animation: rise .3s ease-out;
+}
+body:has(#app:not([hidden])) { overflow: hidden; }
+.top { position: relative; z-index: 5; margin: 0 -4px; padding: 8px 4px; background: var(--bg); }
 .app-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .app-topbar h1 { font-size: 1.1rem; }
 .burger { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; font-size: 1.15rem; }
@@ -156,9 +163,26 @@ progress::-moz-progress-bar { background: var(--accent); }
 #people span { overflow: hidden; color: var(--muted); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
 #people strong { color: var(--person); font: 800 1.2rem "Manrope", system-ui, sans-serif; }
 #people [aria-pressed=true] { border-color: var(--person); }
-.coins-panel { padding: 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.coins-panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
 #status { margin: 0 0 10px; color: var(--muted); font-size: .85rem; font-weight: 600; }
-#coins { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+#coins {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  align-content: start;
+  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
 .coin { aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fafbf9; color: #5d6b64; font-size: .8rem; }
 .coin:disabled { opacity: 1; }
 .coin[aria-pressed=true] { border-color: var(--person); background: var(--person); color: #fff; }
@@ -244,8 +268,6 @@ dialog p { margin: 0 0 6px; color: var(--muted); }
   #people button { padding-block: 4px; min-height: 52px; }
 }
 @media (max-width: 420px) { .card { margin-top: 2vh; padding: 22px; } }
-@media (max-height: 500px) { .top { position: static; } }
-
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
