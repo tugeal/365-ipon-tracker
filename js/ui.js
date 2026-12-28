@@ -12,10 +12,34 @@ function button(text, pressed, onClick) {
   return el;
 }
 
+// Counts the total up or down instead of jumping.
+let shown = 0, frame;
+function countTo(target) {
+  cancelAnimationFrame(frame);
+  const from = shown, start = performance.now();
+  const length = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+  const step = (now) => {
+    const t = length ? Math.min(Math.max((now - start) / length, 0), 1) : 1;
+    shown = Math.round(from + (target - from) * (1 - (1 - t) ** 3));
+    $("total").textContent = peso(shown);
+    if (t < 1) frame = requestAnimationFrame(step);
+  };
+  step(start);
+}
+
+// Coins are created once and then updated, so color changes can animate.
+function coinButtons(onToggle) {
+  const box = $("coins");
+  if (!box.children.length) {
+    box.append(...Array.from({ length: 365 }, (_, i) => button(i + 1, false, () => onToggle(i + 1))));
+  }
+  return [...box.children];
+}
+
 export function render(state, { onSelect, onToggle }) {
   const { members, paid, selected, userId, pending, popped } = state;
   const combined = members.reduce((sum, m) => sum + total(paid[m.user_id]), 0);
-  $("total").textContent = peso(combined);
+  countTo(combined);
   $("progress").max = members.length * 66795;
   $("progress").value = combined;
   $("goal").textContent = `saved, out of ${peso(members.length * 66795)}`;
@@ -40,15 +64,15 @@ export function render(state, { onSelect, onToggle }) {
   $("status").textContent = `${pace}. ${mine ? "Tap a coin to pay it." : "View only."}`;
 
   $("coins").style.setProperty("--person", person.color);
-  $("coins").replaceChildren(...Array.from({ length: 365 }, (_, i) => {
+  coinButtons(onToggle).forEach((el, i) => {
     const day = i + 1;
-    const el = button(day, paid[selected].has(day), () => onToggle(day));
+    const saved = paid[selected].has(day);
     el.className = "coin";
-    el.setAttribute("aria-label", `Day ${day}, ${peso(day)}${paid[selected].has(day) ? ", saved" : ", not saved"}`);
-    el.title = `Day ${day} · ${peso(day)}${paid[selected].has(day) ? " · Saved" : ""}`;
+    el.setAttribute("aria-pressed", saved);
+    el.setAttribute("aria-label", `Day ${day}, ${peso(day)}, ${saved ? "saved" : "not saved"}`);
+    el.title = `Day ${day} · ${peso(day)}${saved ? " · Saved" : ""}`;
     el.disabled = !mine || pending !== null;
     if (mine && pending === day) el.classList.add("saving");
     if (mine && popped === day) el.classList.add("pop");
-    return el;
-  }));
+  });
 }
