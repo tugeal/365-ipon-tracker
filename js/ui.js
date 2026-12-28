@@ -44,6 +44,8 @@ export function render(state, { onSelect, onToggle }) {
     const day = i + 1;
     const el = button(day, paid[selected].has(day), () => onToggle(day));
     el.className = "coin";
+    el.setAttribute("aria-label", `Day ${day}, ${peso(day)}${paid[selected].has(day) ? ", saved" : ", not saved"}`);
+    el.title = `Day ${day} · ${peso(day)}${paid[selected].has(day) ? " · Saved" : ""}`;
     el.disabled = !mine || pending !== null;
     if (mine && pending === day) el.classList.add("saving");
     if (mine && popped === day) el.classList.add("pop");

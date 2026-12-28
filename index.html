@@ -14,7 +14,7 @@
     <section id="login" class="card" hidden>
       <img class="logo" src="logo-120.png" alt="">
       <h1>Small coins. Big ipon.</h1>
-      <p>Save ₱1 on day 1, up to ₱365 on day 365. Tick off each amount, alone or with up to 10 people.</p>
+      <p>Save ₱1 on day 1, up to ₱365 on day 365. Track every coin, together or on your own.</p>
       <button id="google" class="primary" type="button">Continue with Google</button>
       <small>We store your name, email and ticked days. No money is collected.</small>
       <small><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></small>
@@ -32,20 +32,29 @@
       <button type="button" class="danger" data-action="delete">Delete account</button>
     </form>
     <section id="app" hidden>
-      <div class="top">
-      <header>
-        <div class="bar">
-          <h1>Our 2027 ipon</h1>
-          <button type="button" class="burger" popovertarget="menu" aria-label="Open menu">☰</button>
-        </div>
-        <strong id="total"></strong>
-        <span id="goal"></span>
-        <progress id="progress" max="133590" value="0"></progress>
+      <header class="app-topbar">
+        <h1>Our 2027 ipon</h1>
+        <button type="button" class="burger" popovertarget="menu" aria-label="Open menu">☰</button>
       </header>
-      <nav id="people"></nav>
-      <p id="status"></p>
+      <div class="dashboard">
+        <section class="summary" aria-label="Savings summary">
+          <span class="summary-label">Saved together</span>
+          <strong id="total"></strong>
+          <span id="goal"></span>
+          <progress id="progress" max="133590" value="0" aria-label="Savings progress"></progress>
+        </section>
+        <section class="people-panel" aria-labelledby="people-title">
+          <h2 id="people-title">People</h2>
+          <nav id="people" aria-label="Tracker members"></nav>
+        </section>
+        <section class="coins-panel">
+          <div class="coins-heading">
+            <h2>365-day tracker</h2>
+            <p id="status"></p>
+          </div>
+          <div id="coins" aria-label="Savings coins"></div>
+        </section>
       </div>
-      <div id="coins"></div>
     </section>
   </main>
   <aside id="menu" popover aria-label="Menu">
