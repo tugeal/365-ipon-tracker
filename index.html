@@ -32,26 +32,34 @@
       <button type="button" class="danger" data-action="delete">Delete account</button>
     </form>
     <section id="app" hidden>
+      <div class="top">
       <header>
-        <h1>Our 2027 ipon</h1>
+        <div class="bar">
+          <h1>Our 2027 ipon</h1>
+          <button type="button" class="burger" popovertarget="menu" aria-label="Open menu">☰</button>
+        </div>
         <strong id="total"></strong>
         <span id="goal"></span>
         <progress id="progress" max="133590" value="0"></progress>
       </header>
       <nav id="people"></nav>
       <p id="status"></p>
-      <div id="coins"></div>
-      <div class="card settings">
-        <h2>Your tracker</h2>
-        <span>Invite code: <strong id="code"></strong></span>
-        <button type="button" data-action="copy">Copy code</button>
-        <button type="button" data-action="newcode" id="newcode">New code</button>
-        <button type="button" data-action="leave">Leave tracker</button>
-        <button type="button" data-action="signout">Sign out</button>
-        <button type="button" class="danger" data-action="delete">Delete account</button>
       </div>
+      <div id="coins"></div>
     </section>
   </main>
+  <aside id="menu" popover aria-label="Menu">
+    <div class="bar">
+      <h2>Your tracker</h2>
+      <button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">✕</button>
+    </div>
+    <p>Invite code<br><strong id="code"></strong></p>
+    <button type="button" data-action="copy">Copy code</button>
+    <button type="button" data-action="newcode" id="newcode">New code</button>
+    <button type="button" data-action="leave">Leave tracker</button>
+    <button type="button" data-action="signout">Sign out</button>
+    <button type="button" class="danger" data-action="delete">Delete account</button>
+  </aside>
   <dialog id="ask">
     <form method="dialog">
       <h2 id="ask-title"></h2>
