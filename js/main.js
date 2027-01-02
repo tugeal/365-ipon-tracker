@@ -1,11 +1,11 @@
 // Connects the database (api.js) to the screen (ui.js).
 import * as api from "./api.js";
 import { render } from "./ui.js";
-import { peso } from "./savings.js";
+import { peso, manilaDate } from "./savings.js";
 import { haptic, toast, ask } from "./feedback.js";
 
 const $ = (id) => document.getElementById(id);
-const state = { members: [], paid: {}, selected: null, userId: null, pending: null, popped: null, tracker: null };
+const state = { members: [], paid: {}, today: {}, selected: null, userId: null, pending: null, popped: null, tracker: null };
 const handlers = {
   onSelect: (id) => { haptic("tap"); state.selected = id; draw(); },
   onToggle: toggle,
@@ -23,7 +23,12 @@ async function load() {
   state.tracker = tracker;
   state.members = members;
   state.paid = Object.fromEntries(members.map((m) => [m.user_id, new Set()]));
-  payments.forEach((p) => state.paid[p.user_id]?.add(p.day));
+  state.today = Object.fromEntries(members.map((m) => [m.user_id, new Set()]));
+  const today = manilaDate();
+  payments.forEach((p) => {
+    state.paid[p.user_id]?.add(p.day);
+    if (manilaDate(p.paid_at) === today) state.today[p.user_id]?.add(p.day);
+  });
   if (!members.some((m) => m.user_id === state.selected)) state.selected = state.userId;
   draw();
   show("app");
@@ -39,6 +44,7 @@ async function toggle(day) {
   try {
     await (had ? api.removePayment : api.addPayment)(state.userId, day);
     had ? mine.delete(day) : mine.add(day);
+    had ? state.today[state.userId].delete(day) : state.today[state.userId].add(day);
     state.popped = day;
     haptic("success");
     toast(had ? `Removed ${peso(day)}` : `Saved ${peso(day)}. Nice one!`, { undo: () => toggle(day) });
@@ -118,6 +124,12 @@ const actions = {
 };
 document.querySelectorAll("[data-action]").forEach((el) =>
   el.addEventListener("click", () => run(el, actions[el.dataset.action])));
+
+// ✕ hides the reminder for the rest of the day on this device.
+$("reminder-close").addEventListener("click", () => {
+  try { localStorage.setItem("reminderHidden", manilaDate()); } catch {}
+  $("reminder").hidden = true;
+});
 
 addEventListener("offline", () => toast("You're offline. Changes won't save.", { error: true }));
 addEventListener("online", () => toast("Back online"));

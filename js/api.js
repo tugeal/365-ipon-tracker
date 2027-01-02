@@ -24,7 +24,7 @@ export const getMembers = async () =>
 export async function getPayments() {
   const rows = [];
   for (let from = 0; ; from += 1000) {
-    const page = unwrap(await db.from("payments").select("user_id, day").eq("year", YEAR)
+    const page = unwrap(await db.from("payments").select("user_id, day, paid_at").eq("year", YEAR)
       .order("user_id").order("day").range(from, from + 999));
     rows.push(...page);
     if (page.length < 1000) return rows;

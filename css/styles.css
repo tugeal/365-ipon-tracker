@@ -277,6 +277,8 @@ dialog p { margin: 0 0 6px; color: var(--muted); }
   * { animation: none !important; transition: none !important; }
 }
 #message:empty { display: none; }
+#reminder { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 6px 6px 6px 16px; border: 2px solid var(--accent); border-radius: 14px; background: var(--surface); font-weight: 700; }
+#reminder button { flex: none; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
 /* Very short screens: let the whole page scroll so coins stay usable. */
 @media (max-height: 560px) {
   #app { height: auto; }

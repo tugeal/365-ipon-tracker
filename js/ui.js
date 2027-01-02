@@ -1,7 +1,11 @@
 // Draws the screen. textContent only, so stored text can never run as code.
-import { total, peso, expectedByToday } from "./savings.js";
+import { total, peso, manilaDate } from "./savings.js";
 
 const $ = (id) => document.getElementById(id);
+
+function dismissedToday() {
+  try { return localStorage.getItem("reminderHidden") === manilaDate(); } catch { return false; }
+}
 
 function button(text, pressed, onClick) {
   const el = document.createElement("button");
@@ -58,10 +62,12 @@ export function render(state, { onSelect, onToggle }) {
   }));
 
   const person = members.find((m) => m.user_id === selected);
-  const gap = total(paid[selected]) - expectedByToday();
   const mine = selected === userId;
-  $("pace").textContent = gap > 0 ? `${peso(gap)} ahead of schedule`
-    : gap < 0 ? `${peso(-gap)} behind schedule` : "On schedule";
+  const today = state.today[selected];
+  $("pace").textContent = today.size
+    ? `${today.size} ${today.size === 1 ? "coin" : "coins"} today (${peso(total(today))})`
+    : "No coins today";
+  $("reminder").hidden = state.today[userId].size > 0 || dismissedToday();
   $("hint").textContent = mine
     ? "Saved an amount? Tap its coin to mark it. Any order is fine, and tapping again undoes it."
     : `You're viewing ${person.display_name}'s coins. Tap your own name card to mark yours.`;
