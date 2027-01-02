@@ -283,3 +283,6 @@ dialog p { margin: 0 0 6px; color: var(--muted); }
   body:has(#app:not([hidden])) { overflow: auto; }
   #coins { overflow: visible; }
 }
+#history h3 { margin: 18px 0 6px; font-size: .9rem; }
+#history p { margin: 6px 0; color: var(--muted); }
+#history > button { width: 100%; margin-top: 8px; }
