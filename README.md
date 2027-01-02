@@ -2,6 +2,7 @@
 
 ## Setup
 1. Supabase SQL Editor: run `supabase/schema.sql` (skip if already done), then `supabase/002_trackers.sql` once.
+   Then run `supabase/003_history.sql` once (history log).
    For your existing duo, run the `members` insert at the bottom of schema.sql BEFORE 002.
 2. Google Cloud Console: create an OAuth client (Web). Add the redirect URI shown in Supabase under Authentication > Providers > Google.
 3. Supabase: enable Google with that client ID and secret, turn new sign-ups ON, and turn the Email provider OFF.

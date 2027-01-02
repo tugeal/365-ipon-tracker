@@ -283,3 +283,13 @@ dialog p { margin: 0 0 6px; color: var(--muted); }
   body:has(#app:not([hidden])) { overflow: auto; }
   #coins { overflow: visible; }
 }
+#history[open] { display: flex; flex-direction: column; height: min(640px, 85dvh); }
+#history header { display: flex; align-items: center; justify-content: space-between; }
+#history-close { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+#history-filter { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+#history-filter button { flex: none; min-height: 44px; }
+#history-filter [aria-pressed=true] { border-color: var(--brand); background: var(--brand); color: #fff; }
+#history-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#history h3 { margin: 18px 0 6px; font-size: .9rem; }
+#history p { margin: 6px 0; color: var(--muted); }
+#history-more { width: 100%; margin-top: 8px; }

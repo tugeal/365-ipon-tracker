@@ -64,6 +64,7 @@
       <button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">✕</button>
     </div>
     <p>Invite code<br><strong id="code"></strong></p>
+    <button type="button" id="history-open">History</button>
     <button type="button" data-action="copy">Copy code</button>
     <button type="button" data-action="newcode" id="newcode">New code</button>
     <button type="button" data-action="leave">Leave tracker</button>
@@ -78,10 +79,23 @@
       <button value="no">Cancel</button>
     </form>
   </dialog>
+  <dialog id="history" aria-labelledby="history-title">
+    <header>
+      <h2 id="history-title">History</h2>
+      <button type="button" id="history-close" aria-label="Close history">✕</button>
+    </header>
+    <nav id="history-filter" aria-label="Show history for"></nav>
+    <div id="history-body">
+      <div id="history-list"></div>
+      <p id="history-status" role="status"></p>
+      <button type="button" id="history-more">Load more</button>
+    </div>
+  </dialog>
   <div id="toast" role="status" hidden>
     <span id="toast-text"></span>
     <button id="toast-undo" type="button">Undo</button>
   </div>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/history.js"></script>
 </body>
 </html>

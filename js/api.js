@@ -34,3 +34,8 @@ export const addPayment = async (userId, day) =>
   unwrap(await db.from("payments").insert({ user_id: userId, year: YEAR, day }));
 export const removePayment = async (userId, day) =>
   unwrap(await db.from("payments").delete().match({ user_id: userId, year: YEAR, day }));
+export async function getHistory(from, size, userId) {
+  let query = db.from("history").select("user_id, day, action, at").eq("year", YEAR);
+  if (userId) query = query.eq("user_id", userId);
+  return unwrap(await query.order("id", { ascending: false }).range(from, from + size - 1));
+}
